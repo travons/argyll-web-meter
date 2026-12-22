@@ -49,6 +49,7 @@
 
 /* Declared in icoms_web.c */
 extern icoms *new_web_icoms(unsigned int vid, unsigned int pid, int nep, devType dtype, int port_kind, a1log *log);
+extern int g_web_run_oneshot_threads;
 
 static inst *g_inst = NULL;
 static icoms *g_icom = NULL;
@@ -368,9 +369,11 @@ EXPORT int argyll_calibrate_dark(void) {
     char calid[CALIDLEN] = {0};
 
     inst_code ev = inst_ok;
+    g_web_run_oneshot_threads = 1;
     for (int attempt = 0; attempt < 4; attempt++) {
         ev = g_inst->calibrate(g_inst, &calt, &calc, &idtype, calid);
         if (ev == inst_ok || ev == inst_unsupported) {
+            g_web_run_oneshot_threads = 0;
             return 0;
         }
         if ((ev & inst_mask) == inst_cal_setup) {
@@ -381,6 +384,7 @@ EXPORT int argyll_calibrate_dark(void) {
         }
         break;
     }
+    g_web_run_oneshot_threads = 0;
 
     snprintf(g_last_error, sizeof(g_last_error), "Calibration failed: %s (%s)",
              g_inst->inst_interp_error ? g_inst->inst_interp_error(g_inst, ev) : "",
@@ -398,7 +402,9 @@ EXPORT const char *argyll_measure_spot(void) {
     ipatch val;
     memset(&val, 0, sizeof(val));
 
+    g_web_run_oneshot_threads = 1;
     inst_code ev = g_inst->read_sample(g_inst, "PATCH", &val, instClamp);
+    g_web_run_oneshot_threads = 0;
     if (ev != inst_ok) {
         snprintf(g_result_json, sizeof(g_result_json),
                  "{\"ok\":false,\"error\":\"%s (%s)\",\"code\":%d}",

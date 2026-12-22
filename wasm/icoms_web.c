@@ -263,11 +263,23 @@ void ipatch_convert_custom_filter(ipatch *vals, int nvals, xspect *filt, int cla
     (void)vals; (void)nvals; (void)filt; (void)clamp;
 }
 
-/* Single-threaded Emscripten: stub out background threads cleanly */
+/* Single-threaded Emscripten:
+ * - During instrument init, background monitor threads (button/diffuser polling) stay stubbed.
+ * - During calibrate/measure, one-shot measurement trigger threads (e.g., i1pro3_delayed_trigger,
+ *   i1pro_delayed_trigger, i1pro2_delayed_trigger) MUST execute so the USB trigger command is sent! */
+int g_web_run_oneshot_threads = 0;
+
 static void dummy_thread_start(athread *p) { (void)p; }
-static void dummy_thread_start_task(athread *p, int (*fn)(void *), void *ctx) { (void)p; (void)fn; (void)ctx; }
-static int dummy_thread_wait_stop(athread *p) { (void)p; return 0; }
-static int dummy_thread_wait(athread *p) { (void)p; return 0; }
+static void dummy_thread_start_task(athread *p, int (*fn)(void *), void *ctx) {
+    if (g_web_run_oneshot_threads && fn) {
+        int res = fn(ctx);
+        if (p) {
+            p->result = res;
+        }
+    }
+}
+static int dummy_thread_wait_stop(athread *p) { return p ? p->result : 0; }
+static int dummy_thread_wait(athread *p) { return p ? p->result : 0; }
 static void dummy_thread_terminate(athread *p) { (void)p; }
 static void dummy_thread_del(athread *p) { if (p) free(p); }
 
@@ -283,6 +295,9 @@ athread *new_athread_reusable(int (*function)(void *context), void *context, int
     p->wait = dummy_thread_wait;
     p->terminate = dummy_thread_terminate;
     p->del = dummy_thread_del;
+    if (g_web_run_oneshot_threads && function != NULL) {
+        p->result = function(context);
+    }
     return p;
 }
 
