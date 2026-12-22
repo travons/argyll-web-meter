@@ -348,7 +348,7 @@ EXPORT const char *argyll_get_info(void) {
     return g_result_json;
 }
 
-/* Perform emissive dark / required calibration */
+/* Perform emissive dark / required calibration (handling ArgyllCMS 2-step inst_cal_setup) */
 EXPORT int argyll_calibrate_dark(void) {
     if (!g_inst) {
         set_error("No instrument connected");
@@ -367,14 +367,25 @@ EXPORT int argyll_calibrate_dark(void) {
     inst_calc_id_type idtype = inst_calc_id_none;
     char calid[CALIDLEN] = {0};
 
-    inst_code ev = g_inst->calibrate(g_inst, &calt, &calc, &idtype, calid);
-    if (ev != inst_ok && ev != inst_unsupported) {
-        snprintf(g_last_error, sizeof(g_last_error), "Calibration failed: %s (%s)",
-                 g_inst->inst_interp_error ? g_inst->inst_interp_error(g_inst, ev) : "",
-                 g_inst->interp_error ? g_inst->interp_error(g_inst, ev) : "");
-        return (int)ev;
+    inst_code ev = inst_ok;
+    for (int attempt = 0; attempt < 4; attempt++) {
+        ev = g_inst->calibrate(g_inst, &calt, &calc, &idtype, calid);
+        if (ev == inst_ok || ev == inst_unsupported) {
+            return 0;
+        }
+        if ((ev & inst_mask) == inst_cal_setup) {
+            /* Driver populated `calc` with the expected physical condition
+             * (e.g. inst_calc_man_em_dark or inst_calc_man_ref_white).
+             * Continue the handshake to execute the calibration. */
+            continue;
+        }
+        break;
     }
-    return 0;
+
+    snprintf(g_last_error, sizeof(g_last_error), "Calibration failed: %s (%s)",
+             g_inst->inst_interp_error ? g_inst->inst_interp_error(g_inst, ev) : "",
+             g_inst->interp_error ? g_inst->interp_error(g_inst, ev) : "");
+    return (int)ev;
 }
 
 /* Take a single emissive spot measurement and return JSON with XYZ and optional spectrum */
