@@ -38,11 +38,18 @@ async function onImportCcss(e: Event) {
     <div class="section-head">
       <div>
         <h2>连接测色仪器</h2>
-        <p>通过 Chrome 浏览器直接连接主流色度计与光谱仪，无需安装桌面客户端即可完成自动测色。</p>
+        <p>通过 Chrome / Edge 浏览器直接连接主流色度计与光谱仪，无需安装桌面客户端即可完成自动测色。</p>
+        <div v-if="instVm.browserCapabilities.allHardwareSupported" id="browser-capability-bar" class="section-status-inline">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.16" />
+            <path d="M5 8.2L7 10.2L11.2 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>HTTPS · WebHID · WebUSB · Web Serial 硬件接口已就绪</span>
+        </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="btn-open-catalog" class="btn" @click="appVm.openGuideModal('catalog')">
-          查看完整 30+ 支持仪器
+          支持仪器清单
         </button>
         <button id="btn-go-sequence" class="btn btn-primary" @click="appVm.switchView('sequence')">
           前往配置颜色序列 →
@@ -50,11 +57,11 @@ async function onImportCcss(e: Event) {
       </div>
     </div>
 
-    <!-- Browser Hardware API Capability Self-Check -->
+    <!-- Progressive Disclosure: Only expand warning banner when browser lacks hardware APIs -->
     <div
+      v-if="!instVm.browserCapabilities.allHardwareSupported"
       id="browser-capability-bar"
-      class="capability-bar"
-      :class="instVm.browserCapabilities.allHardwareSupported ? 'cap-ok' : 'cap-warn'"
+      class="capability-bar cap-warn"
     >
       <div class="cap-items">
         <span class="cap-title">浏览器接口检测：</span>
@@ -71,7 +78,7 @@ async function onImportCcss(e: Event) {
           {{ instVm.browserCapabilities.webSerial ? '✓' : '✕' }} Web Serial
         </span>
       </div>
-      <div v-if="!instVm.browserCapabilities.allHardwareSupported" class="cap-hint">
+      <div class="cap-hint">
         当前浏览器缺少部分硬件接口，建议使用桌面版 <strong>Chrome / Edge</strong> 并通过 HTTPS 或 localhost 访问；您仍可使用下方「虚拟测色仪」体验完整流程。
       </div>
     </div>
@@ -80,9 +87,18 @@ async function onImportCcss(e: Event) {
       <!-- Card 1: WebHID -->
       <article id="card-webhid" class="instrument-card" :class="{ connected: instVm.connectionMode.value === 'webhid' }">
         <div>
-          <div class="inst-meta">
-            <span class="proto-pill proto-hid">WebHID · 免换驱动</span>
-            <span class="proto-tag">色度计</span>
+          <div class="inst-card-head">
+            <div class="inst-icon-wrap inst-icon-hid" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3.5" />
+                <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
+              </svg>
+            </div>
+            <div class="inst-meta">
+              <span class="proto-pill proto-hid">WebHID · 免换驱动</span>
+              <span class="proto-tag">色度计</span>
+            </div>
           </div>
           <h3 class="inst-card-title">WebHID 色度计（即插即用）</h3>
           <p class="inst-card-desc">自动识别并驱动所有基于 USB HID 的显示色度计，Windows / macOS 无需替换驱动。</p>
@@ -108,9 +124,17 @@ async function onImportCcss(e: Event) {
       <!-- Card 2: WebUSB -->
       <article id="card-webusb" class="instrument-card" :class="{ connected: instVm.connectionMode.value === 'webusb' }">
         <div>
-          <div class="inst-meta">
-            <span class="proto-pill proto-usb">WebUSB · 自动识别</span>
-            <span class="proto-tag">光谱仪 &amp; 色度计</span>
+          <div class="inst-card-head">
+            <div class="inst-icon-wrap inst-icon-usb" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18c2.5 0 3.5-12 6-12s3.5 9 6 9 3.5-6 6-6" />
+                <line x1="3" y1="20" x2="21" y2="20" />
+              </svg>
+            </div>
+            <div class="inst-meta">
+              <span class="proto-pill proto-usb">WebUSB · 自动识别</span>
+              <span class="proto-tag">光谱仪 &amp; 色度计</span>
+            </div>
           </div>
           <h3 class="inst-card-title">WebUSB 光谱仪与色度计</h3>
           <p class="inst-card-desc">直接通过原始 USB 端点驱动主流分光光度计与色度计，自动识别设备型号与光谱能力。</p>
@@ -136,13 +160,21 @@ async function onImportCcss(e: Event) {
       <!-- Card 3: Web Serial -->
       <article id="card-webserial" class="instrument-card" :class="{ connected: instVm.connectionMode.value === 'webserial' }">
         <div>
-          <div class="inst-meta">
-            <span class="proto-pill proto-ser">Web Serial · 串口 / 蓝牙</span>
-            <span class="proto-tag">参考级光谱仪 &amp; 色度计</span>
+          <div class="inst-card-head">
+            <div class="inst-icon-wrap inst-icon-ser" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="6" width="16" height="12" rx="3" />
+                <path d="M8 10h.01M12 10h.01M16 10h.01M10 14h4" />
+              </svg>
+            </div>
+            <div class="inst-meta">
+              <span class="proto-pill proto-ser">Web Serial · 串口 / 蓝牙</span>
+              <span class="proto-tag">参考级仪器</span>
+            </div>
           </div>
           <h3 class="inst-card-title">Web Serial 串口参考级仪器</h3>
           <p class="inst-card-desc">通过 USB-FTDI 虚拟串口、蓝牙串口或 RS-232 适配器直连广播/参考级仪器，无需更换 WinUSB。</p>
-          <div class="form-group" style="margin-top:12px;margin-bottom:0;">
+          <div class="form-group" style="margin-top:14px;margin-bottom:0;">
             <label for="select-serial-driver">选择串口仪器型号</label>
             <select id="select-serial-driver" v-model="instVm.selectedSerialDriver.value" class="select">
               <option v-for="d in instVm.serialDrivers" :key="d.id" :value="d.id">{{ d.label }}</option>
@@ -165,9 +197,17 @@ async function onImportCcss(e: Event) {
       <!-- Card 4: Simulator -->
       <article id="card-sim" class="instrument-card" :class="{ connected: Boolean(instVm.instrumentInfo.value?.isSimulated) }">
         <div>
-          <div class="inst-meta">
-            <span class="proto-tag">Virtual Lab</span>
-            <span class="proto-tag">免硬件演示</span>
+          <div class="inst-card-head">
+            <div class="inst-icon-wrap inst-icon-sim" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="13" rx="2.5" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </div>
+            <div class="inst-meta">
+              <span class="proto-tag">Virtual Lab</span>
+              <span class="proto-tag">免硬件演示</span>
+            </div>
           </div>
           <h3 class="inst-card-title">虚拟测色仪（演示与验证）</h3>
           <p class="inst-card-desc">在未插接物理仪器时，模拟真实的广色域显示器响应与 380–730nm 光谱数据，完整体验测色与报告。</p>
