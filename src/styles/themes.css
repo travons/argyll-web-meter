@@ -1,0 +1,618 @@
+/* ==========================================================================
+   Web Color Meter — Multi-Theme System
+   Default: [data-theme="apple"] (defined in main.css)
+   Additional Themes: studio | risograph | oled | bauhaus
+   ========================================================================== */
+
+/* Theme Picker Popover (shared across all themes) */
+.theme-picker-wrap {
+  position: relative;
+}
+
+.theme-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-swatch-mini {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.theme-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 280px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sheet);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-popover-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 4px 10px 6px;
+}
+
+.theme-option {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-primary);
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.theme-option:hover {
+  background: var(--bg-subtle);
+}
+
+.theme-option.active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+}
+
+.theme-option-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.theme-dots {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.theme-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  margin-left: -4px;
+}
+.theme-dot:first-child { margin-left: 0; }
+
+.theme-option-text { min-width: 0; }
+.theme-option-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+.theme-option-sub {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.theme-check {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Theme 2: [data-theme="studio"] — 工业极简白 (Ref 1: Swiss Industrial Gallery)
+   ========================================================================== */
+[data-theme="studio"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --bg-fill-secondary: #f2f2f2;
+  --bg-hover: #eaeaea;
+  --bg-glass-header: rgba(255, 255, 255, 0.96);
+
+  --border: #e5e5e5;
+  --border-strong: #cccccc;
+
+  --ink-primary: #111111;
+  --ink-secondary: #595959;
+  --ink-muted: #8c8c8c;
+
+  --accent: #111111;
+  --accent-hover: #2c2c2c;
+  --accent-blue: #111111;
+  --accent-tint: #f2f2f2;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-pill: 4px;
+
+  --shadow-sm: none;
+  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="studio"] .nav-tabs {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 8px;
+}
+
+[data-theme="studio"] .nav-tab {
+  border-radius: 0;
+  padding: 18px 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-secondary);
+}
+
+[data-theme="studio"] .nav-tab.active {
+  background: transparent;
+  box-shadow: none;
+  border-bottom-color: #111111;
+  color: #111111;
+}
+
+[data-theme="studio"] .instrument-card:hover {
+  transform: none;
+  border-color: #111111;
+}
+
+[data-theme="studio"] .instrument-card.connected {
+  border-color: #111111;
+  border-left: 3px solid #111111;
+  box-shadow: none;
+  background: #fafafa;
+}
+
+[data-theme="studio"] .preset-btn.active {
+  background: #f5f5f5;
+  border-color: #d4d4d4;
+  border-left: 3px solid #111111;
+}
+
+[data-theme="studio"] .btn-primary,
+[data-theme="studio"] .btn-blue {
+  box-shadow: none;
+}
+
+[data-theme="studio"] .detail-item {
+  background: #fafafa;
+}
+
+/* ==========================================================================
+   Theme 3: [data-theme="risograph"] — 复古纸感版画 (Ref 2: Warm Paper & Vermilion)
+   ========================================================================== */
+[data-theme="risograph"] {
+  --bg-canvas: #f6f1e3;
+  --bg-surface: #fbf8f0;
+  --bg-subtle: #ede6d3;
+  --bg-fill-secondary: #e7dec8;
+  --bg-hover: #dfd4b8;
+  --bg-glass-header: rgba(246, 241, 227, 0.94);
+
+  --border: #cfc4aa;
+  --border-strong: #1a1918;
+
+  --ink-primary: #1a1918;
+  --ink-secondary: #534c40;
+  --ink-muted: #7c7364;
+
+  --accent: #e03a1e;
+  --accent-hover: #c53017;
+  --accent-blue: #e03a1e;
+  --accent-tint: #f9e076;
+
+  --status-pass: #1b52b8;
+  --status-pass-dot: #1b52b8;
+  --status-pass-bg: rgba(27, 82, 184, 0.12);
+  --status-warn: #9a5b00;
+  --status-warn-bg: #f9e076;
+  --status-fail: #e03a1e;
+  --status-fail-bg: rgba(224, 58, 30, 0.12);
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
+
+  --shadow-sm: none;
+  --shadow-md: 3px 3px 0 rgba(26, 25, 24, 0.12);
+}
+
+[data-theme="risograph"] body {
+  background-image: radial-gradient(rgba(26, 25, 24, 0.045) 0.75px, transparent 0.75px);
+  background-size: 10px 10px;
+}
+
+[data-theme="risograph"] .app-header {
+  border-bottom: 1.5px solid #1a1918;
+}
+
+[data-theme="risograph"] .section-head h2,
+[data-theme="risograph"] .inst-card-title,
+[data-theme="risograph"] .report-header-card h2 {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  font-weight: 700;
+}
+
+[data-theme="risograph"] .nav-tabs {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 8px;
+}
+
+[data-theme="risograph"] .nav-tab {
+  border-radius: 0;
+  padding: 10px 10px;
+  border-bottom: 3px solid transparent;
+}
+
+[data-theme="risograph"] .nav-tab.active {
+  background: transparent;
+  box-shadow: none;
+  border-bottom-color: #e03a1e;
+  color: #1a1918;
+}
+
+[data-theme="risograph"] .panel,
+[data-theme="risograph"] .instrument-card,
+[data-theme="risograph"] .report-header-card,
+[data-theme="risograph"] .kpi-card {
+  border: 1.5px solid #1a1918;
+}
+
+[data-theme="risograph"] .instrument-card.connected {
+  background: #fdf3c7;
+  border-color: #1a1918;
+  box-shadow: 4px 4px 0 #1a1918;
+}
+
+[data-theme="risograph"] .preset-btn {
+  border: 1px solid #cfc4aa;
+}
+
+[data-theme="risograph"] .preset-btn.active {
+  background: #f9e076;
+  border-color: #1a1918;
+}
+[data-theme="risograph"] .preset-btn.active strong {
+  color: #1a1918;
+}
+
+[data-theme="risograph"] .btn-primary,
+[data-theme="risograph"] .btn-blue {
+  box-shadow: none;
+  font-weight: 600;
+}
+
+[data-theme="risograph"] .detail-item {
+  background: #f6f1e3;
+}
+
+[data-theme="risograph"] .inst-icon-hid { background: #f9e076; color: #1a1918; }
+[data-theme="risograph"] .inst-icon-usb { background: rgba(27, 82, 184, 0.16); color: #1b52b8; }
+[data-theme="risograph"] .inst-icon-ser { background: rgba(224, 58, 30, 0.14); color: #e03a1e; }
+[data-theme="risograph"] .inst-icon-sim { background: #e7dec8; color: #1a1918; }
+
+/* ==========================================================================
+   Theme 4: [data-theme="oled"] — 暗黑光谱仪 (Ref 3: Pitch-Black Darkroom OLED)
+   ========================================================================== */
+[data-theme="oled"] {
+  color-scheme: dark;
+  --bg-canvas: #000000;
+  --bg-surface: #0f0f12;
+  --bg-subtle: rgba(255, 255, 255, 0.06);
+  --bg-fill-secondary: rgba(255, 255, 255, 0.10);
+  --bg-hover: rgba(255, 255, 255, 0.14);
+  --bg-glass: rgba(18, 18, 22, 0.86);
+  --bg-glass-header: rgba(0, 0, 0, 0.82);
+
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #a1a1a6;
+  --ink-muted: #76767d;
+
+  --accent: #ffffff;
+  --accent-hover: #e5e5ea;
+  --accent-blue: #ffffff;
+  --accent-tint: rgba(255, 255, 255, 0.12);
+
+  --status-pass: #30d158;
+  --status-pass-dot: #30d158;
+  --status-pass-bg: rgba(48, 209, 88, 0.16);
+  --status-warn: #ffd60a;
+  --status-warn-bg: rgba(255, 214, 10, 0.15);
+  --status-fail: #ff453a;
+  --status-fail-bg: rgba(255, 69, 58, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+
+  --shadow-sm: none;
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.6);
+  --shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="oled"] .app-header {
+  border-bottom: 1px solid transparent;
+  background-image: linear-gradient(var(--bg-glass-header), var(--bg-glass-header)),
+    linear-gradient(90deg, rgba(10, 132, 255, 0.55), rgba(48, 209, 88, 0.45), rgba(255, 214, 10, 0.45), rgba(255, 69, 58, 0.55));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+[data-theme="oled"] .nav-tabs {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 8px;
+}
+
+[data-theme="oled"] .nav-tab {
+  border-radius: 0;
+  padding: 18px 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-secondary);
+}
+
+[data-theme="oled"] .nav-tab.active {
+  background: transparent;
+  box-shadow: none;
+  border-bottom-color: #ffffff;
+  color: #ffffff;
+}
+
+[data-theme="oled"] .nav-tab.active .nav-step-num {
+  color: #ffffff;
+}
+
+[data-theme="oled"] .btn-primary,
+[data-theme="oled"] .btn-blue {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+[data-theme="oled"] .btn-primary:hover:not(:disabled),
+[data-theme="oled"] .btn-blue:hover:not(:disabled) {
+  background: #e5e5ea;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="oled"] .device-chip {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="oled"] .detail-item,
+[data-theme="oled"] .compare-strip,
+[data-theme="oled"] .coord-table th,
+[data-theme="oled"] .modal-table-scroll thead th {
+  background: #16161a;
+}
+
+[data-theme="oled"] .input,
+[data-theme="oled"] .select {
+  background: #0a0a0c;
+  color: #f5f5f7;
+}
+
+[data-theme="oled"] .toast-item {
+  background: rgba(22, 22, 26, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f5f5f7;
+}
+
+[data-theme="oled"] .modal-box {
+  background: #121216;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="oled"] .inst-icon-hid { background: rgba(48, 209, 88, 0.16); color: #30d158; }
+[data-theme="oled"] .inst-icon-usb { background: rgba(10, 132, 255, 0.18); color: #64d2ff; }
+[data-theme="oled"] .inst-icon-ser { background: rgba(255, 214, 10, 0.16); color: #ffd60a; }
+[data-theme="oled"] .inst-icon-sim { background: rgba(255, 255, 255, 0.1); color: #e5e5ea; }
+
+[data-theme="oled"] .proto-usb { background: rgba(10, 132, 255, 0.18); color: #64d2ff; }
+
+/* Darkroom SVG Chart Legibility */
+[data-theme="oled"] .chart-svg line[stroke="#e7e5e4"] { stroke: rgba(255, 255, 255, 0.12); }
+[data-theme="oled"] .chart-svg text[fill="#78716c"] { fill: #9a9aa0; }
+[data-theme="oled"] .chart-svg text[fill="#57534e"] { fill: #c7c7cc; }
+[data-theme="oled"] .chart-svg text[fill="#18181b"] { fill: #f5f5f7; }
+[data-theme="oled"] .chart-svg text[fill="#334155"] { fill: #e5e5ea; }
+[data-theme="oled"] .chart-svg path[stroke="#0f172a"],
+[data-theme="oled"] .chart-svg polyline[stroke="#0f172a"] { stroke: #f5f5f7; }
+[data-theme="oled"] .chart-svg circle[fill="#0f172a"] { fill: #f5f5f7; stroke: #0f0f12; }
+[data-theme="oled"] .chart-svg circle[stroke="#0f172a"] { stroke: #ffffff; }
+[data-theme="oled"] .chart-svg g[stroke="#57534e"] { stroke: #c7c7cc; }
+[data-theme="oled"] .chart-legend .swatch-line[style*="0f172a"],
+[data-theme="oled"] .chart-legend .swatch-line[style*="rgb(15, 23, 42)"] { background: #f5f5f7 !important; }
+
+/* ==========================================================================
+   Theme 5: [data-theme="bauhaus"] — 包豪斯几何 (Ref 4: Bold Black Grid & Primaries)
+   ========================================================================== */
+[data-theme="bauhaus"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f4;
+  --bg-fill-secondary: #ffffff;
+  --bg-hover: #ffe600;
+  --bg-glass-header: #ffffff;
+
+  --border: #000000;
+  --border-strong: #000000;
+
+  --ink-primary: #000000;
+  --ink-secondary: #222222;
+  --ink-muted: #555555;
+
+  --accent: #000000;
+  --accent-hover: #ffe600;
+  --accent-blue: #000000;
+  --accent-tint: #ffe600;
+
+  --status-pass: #0028ff;
+  --status-pass-dot: #0028ff;
+  --status-pass-bg: #ffe600;
+  --status-warn: #000000;
+  --status-warn-bg: #ffe600;
+  --status-fail: #ff2400;
+  --status-fail-bg: rgba(255, 36, 0, 0.12);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
+
+  --shadow-sm: none;
+  --shadow-md: 4px 4px 0 #000000;
+  --shadow-sheet: 8px 8px 0 #000000;
+}
+
+[data-theme="bauhaus"] .app-header {
+  border-bottom: 2px solid #000000;
+  backdrop-filter: none;
+}
+
+[data-theme="bauhaus"] .brand-logo {
+  border-radius: 0;
+  box-shadow: none;
+  border: 2px solid #000000;
+}
+
+[data-theme="bauhaus"] .section-head h2,
+[data-theme="bauhaus"] .inst-card-title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+[data-theme="bauhaus"] .nav-tabs {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 8px;
+}
+
+[data-theme="bauhaus"] .nav-tab {
+  border-radius: 0;
+  padding: 10px 12px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+
+[data-theme="bauhaus"] .nav-tab.active {
+  background: transparent;
+  box-shadow: none;
+  border-bottom-color: #000000;
+  color: #000000;
+}
+
+[data-theme="bauhaus"] .panel,
+[data-theme="bauhaus"] .instrument-card,
+[data-theme="bauhaus"] .report-header-card,
+[data-theme="bauhaus"] .kpi-card,
+[data-theme="bauhaus"] .btn,
+[data-theme="bauhaus"] .input,
+[data-theme="bauhaus"] .select,
+[data-theme="bauhaus"] .modal-box,
+[data-theme="bauhaus"] .toast-item,
+[data-theme="bauhaus"] .theme-popover {
+  border: 2px solid #000000;
+  border-radius: 0;
+}
+
+[data-theme="bauhaus"] .instrument-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #000000;
+}
+
+[data-theme="bauhaus"] .instrument-card.connected {
+  background: #ffe600;
+  border-color: #000000;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+[data-theme="bauhaus"] .btn {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+}
+
+[data-theme="bauhaus"] .btn:hover:not(:disabled) {
+  background: #ffe600;
+  color: #000000;
+}
+
+[data-theme="bauhaus"] .btn-primary,
+[data-theme="bauhaus"] .btn-blue {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+[data-theme="bauhaus"] .btn-primary:hover:not(:disabled),
+[data-theme="bauhaus"] .btn-blue:hover:not(:disabled) {
+  background: #ffe600;
+  color: #000000;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+[data-theme="bauhaus"] .preset-btn {
+  border: 2px solid #000000;
+  background: #ffffff;
+}
+
+[data-theme="bauhaus"] .preset-btn.active {
+  background: #ffe600;
+  border-color: #000000;
+}
+
+[data-theme="bauhaus"] .preset-btn.active strong {
+  color: #000000;
+}
+
+[data-theme="bauhaus"] .inst-icon-wrap {
+  border-radius: 0;
+  border: 2px solid #000000;
+}
+[data-theme="bauhaus"] .inst-icon-hid { background: #ff2400; color: #ffffff; }
+[data-theme="bauhaus"] .inst-icon-usb { background: #0028ff; color: #ffffff; }
+[data-theme="bauhaus"] .inst-icon-ser { background: #000000; color: #ffffff; }
+[data-theme="bauhaus"] .inst-icon-sim { background: #ffe600; color: #000000; }
+
+[data-theme="bauhaus"] .proto-hid { background: #ff2400; color: #ffffff; }
+[data-theme="bauhaus"] .proto-usb { background: #0028ff; color: #ffffff; }
+[data-theme="bauhaus"] .proto-ser { background: #000000; color: #ffffff; }
+[data-theme="bauhaus"] .proto-tag { border: 1.5px solid #000000; background: #ffffff; color: #000000; }
+
+[data-theme="bauhaus"] .detail-item {
+  background: #ffffff;
+}

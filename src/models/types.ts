@@ -11,6 +11,15 @@ export type GammaMode = 'srgb' | '2.2' | '2.4' | '2.6';
 export type PatchSizeMode = '380' | '520' | 'full';
 export type AppViewTab = 'connect' | 'sequence' | 'live' | 'report';
 export type ModalTab = 'catalog' | 'guide';
+export type ThemeId = 'apple' | 'studio' | 'risograph' | 'oled' | 'bauhaus';
+
+export interface ThemeDefinition {
+  id: ThemeId;
+  name: string;
+  subtitle: string;
+  swatches: [string, string, string];
+  isDark?: boolean;
+}
 
 export interface ColorSpaceDefinition {
   id: ColorSpaceId;
